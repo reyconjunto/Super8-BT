@@ -2554,7 +2554,7 @@ const App = {
             .replace(/'/g, '&#039;');
     },
 
-    MASTER_PASSWORD: "OlelecranoBT",
+    MASTER_PASSWORD_HASH: "59525cb94f974af49b24b2c0cd6ed323d1d629921267a62eb6c9353bd7a6ceb1",
     isMasterAuthenticated: false,
     masterTournaments: [],
 
@@ -2595,7 +2595,7 @@ const App = {
         }
     },
 
-    verifyMasterPassword: () => {
+    verifyMasterPassword: async () => {
         const passInput = document.getElementById('master-password-input');
         const errorLabel = document.getElementById('master-pass-error');
         const authSec = document.getElementById('master-auth-section');
@@ -2603,7 +2603,18 @@ const App = {
 
         const enteredPass = (passInput ? passInput.value : '').trim();
 
-        if (enteredPass === App.MASTER_PASSWORD) {
+        let enteredHash;
+        try {
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(enteredPass));
+            enteredHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+        } catch (error) {
+            if (errorLabel) {
+                errorLabel.innerText = 'Não foi possível verificar o acesso. Recarregue o site usando HTTPS.';
+                errorLabel.style.display = 'block';
+            }
+            return;
+        }
+        if (enteredHash === App.MASTER_PASSWORD_HASH) {
             App.isMasterAuthenticated = true;
             if (errorLabel) errorLabel.style.display = 'none';
             if (authSec) authSec.style.display = 'none';
