@@ -12,3 +12,8 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.025em}h2{text-align:left;font-size:
 @media print{.ux-nav,.admin-toolbar,.tournament-tabs,.times-queue,.times-subtitle{display:none!important}.tab-content{display:block!important}.app-container{max-width:none;padding:0}.glass-card,.court-card,.match-card{break-inside:avoid}body{background:#fff}}
 .ux-nav .btn{width:auto}.ux-nav{flex-direction:row}.times-sharing{position:relative}.times-sharing summary{list-style:none;cursor:pointer}.times-sharing[open]{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.times-sharing[open] summary{width:100%}.modal-team-box.leading{background:#f0f5de;border-color:#8ea25c}.team.is-winner .team-pair-name{color:#365b36}.score-display-box .score-winner{color:#365b36}.ux-home #btn-home-master-admin{display:none}
 .tournament-tabs{background:transparent;padding:0}.court-pill.available{background:#f0f2e8;color:#718367;border:0}.court-card.free{border-top-color:#dce3d5}.courts-status-indicator::before{background:#7b986c;box-shadow:none}.court-empty-sub{font-size:.9rem}.times-sharing .btn{margin:0}.kpi-subtext{font-size:.875rem}.court-match-num{font-size:.8rem}.team-overline{font-size:.8rem}
+
+/* Keep tournament names legible on the light master cards. */
+#master-tournaments-list .master-card-title{color:#203c35;font-size:1.15rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere;margin:0 0 8px;display:block}
+#master-tournaments-list .master-card-header>div{min-width:0;flex:1}
+@media(max-width:600px){.master-filters-row{flex-direction:column;align-items:stretch}#master-tournaments-list .master-card-header{flex-wrap:wrap}}
